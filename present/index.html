@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill Up in Edmonton? | MGTS-103 Presentation</title>
+<style>
+  :root{--bg:#f4f1e9;--ink:#15181d;--mute:#6b6b6b;--acc:#c8541c;--edm:#15181d;--cal:#8f8f8f;--card:#fffdf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;position:relative}
+  .step{font-size:clamp(14px,1.3vw,20px);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:2.5vh}
+  h1{font-size:clamp(48px,8vw,128px);line-height:.98;letter-spacing:-.03em}
+  h2{font-size:clamp(36px,5vw,80px);line-height:1.04;letter-spacing:-.02em;max-width:18ch}
+  p.lead{font-size:clamp(20px,2.2vw,36px);line-height:1.35;color:#333;margin-top:3vh;max-width:32ch}
+  .small{font-size:clamp(14px,1.2vw,18px);color:var(--mute);margin-top:3vh}
+  .big{font-size:clamp(90px,17vw,260px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--acc)}
+  .big span{font-size:.35em;letter-spacing:0;color:var(--ink)}
+  .split{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:center}
+  .split img{width:100%;max-height:82vh;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw;margin-top:5vh}
+  .stat{background:var(--card);border-radius:18px;padding:3.5vh 2vw;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .stat b{display:block;font-size:clamp(34px,4.5vw,72px);letter-spacing:-.03em;color:var(--ink)}
+  .stat i{font-style:normal;font-size:clamp(15px,1.4vw,22px);color:var(--mute)}
+  .road{display:flex;align-items:center;gap:2vw;margin-top:6vh;font-size:clamp(22px,2.6vw,42px);font-weight:700}
+  .road .line{flex:1;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 28px,transparent 28px 48px);border-radius:3px}
+  .road .city{background:var(--card);padding:1.6vh 2vw;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .road .city.win{background:var(--acc);color:#fff}
+  .rec{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw;margin-top:5vh}
+  .rec div{background:var(--card);border-radius:18px;padding:4vh 2vw;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .rec .ic{font-size:clamp(40px,4vw,64px)}
+  .rec h3{font-size:clamp(22px,2.2vw,34px);margin:1.5vh 0}
+  .rec p{font-size:clamp(16px,1.5vw,22px);color:#444;line-height:1.4}
+  .calc{font-size:clamp(22px,2.6vw,42px);margin-top:4vh;line-height:1.6;font-variant-numeric:tabular-nums}
+  .calc .eq{color:var(--acc);font-weight:800}
+  .flow{display:flex;gap:1.5vw;margin-top:5vh;flex-wrap:wrap}
+  .flow div{flex:1;min-width:180px;background:var(--card);border-radius:16px;padding:3vh 1.6vw;font-size:clamp(16px,1.6vw,24px);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .flow b{display:block;color:var(--acc);font-size:.8em;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1vh}
+  a.btn{display:inline-block;margin-top:5vh;margin-right:1vw;background:var(--ink);color:#fff;text-decoration:none;padding:1.8vh 2.4vw;border-radius:999px;font-size:clamp(16px,1.5vw,22px);font-weight:600}
+  a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  nav{position:fixed;right:2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9}
+  nav a{width:12px;height:12px;border-radius:50%;background:#cfc9bb;display:block;transition:.2s}
+  nav a.on{background:var(--acc);transform:scale(1.4)}
+  .hint{position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);font-size:14px;color:var(--mute);transition:opacity .4s}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  section.in .reveal{opacity:1;transform:none}
+  section.in .reveal.d1{transition-delay:.15s} section.in .reveal.d2{transition-delay:.35s} section.in .reveal.d3{transition-delay:.55s}
+  .dark{background:var(--ink);color:#fff} .dark .lead{color:#ddd} .dark .small{color:#aaa}
+  @media (max-width:800px){.split,.stats,.rec{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<nav id="dots"></nav>
+<div class="hint" id="hint">Scroll or press → / space</div>
+
+<section class="dark">
+  <div class="step reveal">MGTS-103 · Tyson and Zyler</div>
+  <h1 class="reveal d1">Fill up in<br>Edmonton?</h1>
+  <p class="lead reveal d2">Is gas really cheaper in Edmonton than Calgary? We checked 8 years of data.</p>
+</section>
+
+<section>
+  <div class="step reveal">The question</div>
+  <h2 class="reveal d1">A delivery fleet drives Edmonton ⇄ Calgary every week. Where should the vans fill up?</h2>
+  <div class="road reveal d2"><span class="city win">Edmonton</span><span class="line"></span><span>🚐</span><span class="line"></span><span class="city">Calgary</span></div>
+</section>
+
+<section>
+  <div class="step reveal">The data</div>
+  <h2 class="reveal d1">Official monthly gas prices from Statistics Canada</h2>
+  <div class="stats">
+    <div class="stat reveal d1"><b>94</b><i>months, Jan 2019 to Oct 2026</i></div>
+    <div class="stat reveal d2"><b>188</b><i>prices, one per city per month</i></div>
+    <div class="stat reveal d3"><b>0</b><i>missing values</i></div>
+  </div>
+  <p class="small reveal d3">Regular unleaded, self-serve · StatCan Table 18-10-0001-01</p>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <div class="step reveal">What we saw</div>
+      <h2 class="reveal d1">Prices swing a lot, but the two cities move together</h2>
+      <p class="lead reveal d2">From 62¢ in the pandemic to 186¢ in June 2022, Calgary (grey) sits just above Edmonton (black) almost every month.</p>
+    </div>
+    <img class="reveal d2" src="chart_a_trend.jpg" alt="Line chart of monthly gas prices in Edmonton and Calgary, 2019 to 2026">
+  </div>
+</section>
+
+<section class="dark">
+  <div class="step reveal">The answer</div>
+  <div class="big reveal d1">3.7¢<span> /L</span></div>
+  <p class="lead reveal d2">cheaper in Edmonton on average, and Edmonton was cheaper in <b>90 of 94 months</b>.</p>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <div class="step reveal">How steady is it?</div>
+      <h2 class="reveal d1">Most months the gap is 2 to 5¢</h2>
+      <p class="lead reveal d2">Calgary was cheaper only 4 times: Dec 2022 and Oct to Dec 2023.</p>
+    </div>
+    <img class="reveal d2" src="chart_c_histogram.jpg" alt="Histogram of the monthly price gap">
+  </div>
+</section>
+
+<section>
+  <div class="step reveal">Is it real or luck?</div>
+  <h2 class="reveal d1">We ran a paired t-test on the 94 monthly gaps</h2>
+  <div class="stats">
+    <div class="stat reveal d1"><b>p &lt; 0.0001</b><i>far below α = 0.05, so we reject H₀</i></div>
+    <div class="stat reveal d2"><b>2.7 – 4.7¢</b><i>95% confidence interval for the true gap</i></div>
+    <div class="stat reveal d3"><b>r = 0.995</b><i>the two cities' prices move almost in lockstep</i></div>
+  </div>
+  <p class="small reveal d3">H₀: no difference · H₁: Calgary costs more · interval adjusted because back-to-back months are related (lag-1 r = 0.61)</p>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <div class="step reveal">Bonus finding</div>
+      <h2 class="reveal d1">Summer costs more than the city does</h2>
+      <p class="lead reveal d2">July averaged about 16¢ above December, but Edmonton stayed cheaper in every calendar month on average.</p>
+    </div>
+    <img class="reveal d2" src="chart_d_seasonality.jpg" alt="Average gas price by calendar month">
+  </div>
+</section>
+
+<section>
+  <div class="step reveal">What it's worth</div>
+  <h2 class="reveal d1">A 10-van fleet could save about $1,100 a year</h2>
+  <div class="calc reveal d2">10 vans × 25,000 km × 12 L/100 km = <b>30,000 L</b><br>30,000 L × $0.037 <span class="eq">≈ $1,100</span></div>
+  <p class="small reveal d3">Assumed fleet numbers. Only if every fill moves to Edmonton; about $560 if half do. Not a forecast.</p>
+</section>
+
+<section class="dark">
+  <div class="step reveal">Our recommendation</div>
+  <h2 class="reveal d1">Fill up in Edmonton when it's already on the route</h2>
+  <div class="rec">
+    <div class="reveal d1" style="color:var(--ink)"><div class="ic">⛽</div><h3>Fill in Edmonton</h3><p>Before Calgary runs. About 3.7¢/L cheaper.</p></div>
+    <div class="reveal d2" style="color:var(--ink)"><div class="ic">🚫</div><h3>Never detour</h3><p>A 10 km detour burns about what a fill saves.</p></div>
+    <div class="reveal d3" style="color:var(--ink)"><div class="ic">☀️</div><h3>Budget for summer</h3><p>Plan on prices roughly 15¢ higher.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="step reveal">Limits and how we built it</div>
+  <h2 class="reveal d1">City averages, not station prices, and AI was checked by AI</h2>
+  <div class="flow">
+    <div class="reveal d1"><b>Limit</b>Monthly averages; fleet cards or one cheap station can beat the gap</div>
+    <div class="reveal d1"><b>Limit</b>Regular gas only, not diesel</div>
+    <div class="reveal d2"><b>Built</b>Hark drafted the analysis and site</div>
+    <div class="reveal d3"><b>Checked</b>ChatGPT reviewed it; we applied all 19 fixes</div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="step reveal">Thanks</div>
+  <h1 class="reveal d1">Questions?</h1>
+  <p class="lead reveal d2">Full report, data and documents are on our site.</p>
+  <div class="reveal d3">
+    <a class="btn" style="background:var(--acc)" href="../">Full report</a>
+    <a class="btn ghost" style="color:#fff;border-color:#fff" href="../edm_cal_gas_2019_2026.csv" download>Download the data</a>
+  </div>
+</section>
+
+<script>
+  const secs=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+  secs.forEach((s,i)=>{const a=document.createElement('a');a.href='#';a.onclick=e=>{e.preventDefault();go(i)};dots.appendChild(a)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const i=secs.indexOf(e.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));cur=i}}),{threshold:.55});
+  let cur=0;secs.forEach(s=>io.observe(s));
+  function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:'smooth'})}
+  addEventListener('keydown',e=>{
+    if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+    if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+    document.getElementById('hint').style.opacity=0});
+  addEventListener('scroll',()=>{if(scrollY>50)document.getElementById('hint').style.opacity=0},{passive:true});
+</script>
+</body>
+</html>
