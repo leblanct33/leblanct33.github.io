@@ -39,6 +39,20 @@
   .flow b{display:block;color:var(--acc);font-size:.8em;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1vh}
   a.btn{display:inline-block;margin-top:5vh;margin-right:1vw;background:var(--ink);color:#fff;text-decoration:none;padding:1.8vh 2.4vw;border-radius:999px;font-size:clamp(16px,1.5vw,22px);font-weight:600}
   a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .gf{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:2vw;margin-top:4vh}
+  .pump{background:var(--card);border-radius:18px;padding:3vh 1.8vw;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .pump .lbl{font-size:clamp(14px,1.2vw,18px);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+  .pump .pr{font-size:clamp(40px,5vw,80px);font-weight:800;letter-spacing:-.03em;display:flex;align-items:baseline}
+  .pump .pr input{font:inherit;width:3.6ch;border:0;background:transparent;color:var(--ink);border-bottom:3px dashed #ddd;-moz-appearance:textfield}
+  .pump input::-webkit-outer-spin-button,.pump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pump .lo{color:var(--mute);font-size:clamp(14px,1.2vw,18px);margin:.5vh 0 1.5vh}
+  .pump a{color:var(--acc);font-weight:700;text-decoration:none;font-size:clamp(14px,1.2vw,18px)}
+  .opts{display:flex;flex-direction:column;gap:1.4vh;justify-content:center}
+  .opts label{display:flex;justify-content:space-between;align-items:center;font-size:clamp(14px,1.3vw,20px);color:#444;gap:1vw}
+  .opts input{width:5.5ch;font-size:clamp(16px,1.4vw,22px);padding:.6vh .6vw;border:2px solid #e3ddd0;border-radius:10px;text-align:right;background:#fff}
+  .verdict{margin-top:3.5vh;background:var(--acc);color:#fff;border-radius:18px;padding:2.6vh 2vw;font-size:clamp(22px,2.4vw,40px);font-weight:700;line-height:1.25}
+  .verdict.cal{background:var(--ink)} .verdict.tie{background:#8f8f8f}
+  .verdict small{display:block;font-size:.5em;font-weight:500;opacity:.9;margin-top:.6vh}
   nav{position:fixed;right:2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9}
   nav a{width:12px;height:12px;border-radius:50%;background:#cfc9bb;display:block;transition:.2s}
   nav a.on{background:var(--acc);transform:scale(1.4)}
@@ -47,7 +61,7 @@
   section.in .reveal{opacity:1;transform:none}
   section.in .reveal.d1{transition-delay:.15s} section.in .reveal.d2{transition-delay:.35s} section.in .reveal.d3{transition-delay:.55s}
   .dark{background:var(--ink);color:#fff} .dark .lead{color:#ddd} .dark .small{color:#aaa}
-  @media (max-width:800px){.split,.stats,.rec{grid-template-columns:1fr}nav{display:none}}
+  @media (max-width:800px){.split,.stats,.rec,.gf{grid-template-columns:1fr}nav{display:none}}
 </style>
 </head>
 <body>
@@ -60,10 +74,16 @@
   <p class="lead reveal d2">Is gas really cheaper in Edmonton than Calgary? We checked 8 years of data.</p>
 </section>
 
-<section>
-  <div class="step reveal">The question</div>
-  <h2 class="reveal d1">A delivery fleet drives Edmonton ⇄ Calgary every week. Where should the vans fill up?</h2>
-  <div class="road reveal d2"><span class="city win">Edmonton</span><span class="line"></span><span>🚐</span><span class="line"></span><span class="city">Calgary</span></div>
+<section id="finder">
+  <div class="step reveal">Where should the van fill up today?</div>
+  <h2 class="reveal d1" style="max-width:24ch">A delivery fleet drives Edmonton ⇄ Calgary every week.</h2>
+  <div class="gf reveal d2">
+    <div class="pump"><div class="lbl">Edmonton today</div><div class="pr"><input id="pe" type="number" step="0.1" value="111.2">¢</div><div class="lo">cheapest 100¢</div><a href="https://cheapgasedmonton.ca/" target="_blank" rel="noopener">Live Edmonton prices ↗</a></div>
+    <div class="pump"><div class="lbl">Calgary today</div><div class="pr"><input id="pc" type="number" step="0.1" value="123.4">¢</div><div class="lo">cheapest 106¢</div><a href="https://cheapgascalgary.ca/" target="_blank" rel="noopener">Live Calgary prices ↗</a></div>
+    <div class="pump opts"><label>Litres this fill <input id="lt" type="number" value="80"></label><label>Detour to get there (km) <input id="dk" type="number" value="0"></label><label>Van uses (L/100 km) <input id="ef" type="number" step="0.5" value="12"></label></div>
+  </div>
+  <div class="verdict reveal d3" id="vd"></div>
+  <div class="small reveal d3">Average regular, ¢/L, Dec 1, 2026 morning (CheapGas Edmonton/Calgary driver reports via Alberta Radio). Type in any price to update. Our 8-year average gap: 3.7¢.</div>
 </section>
 
 <section>
@@ -172,10 +192,21 @@
   let cur=0;secs.forEach(s=>io.observe(s));
   function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:'smooth'})}
   addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT')return;
     if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
     if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
     document.getElementById('hint').style.opacity=0});
   addEventListener('scroll',()=>{if(scrollY>50)document.getElementById('hint').style.opacity=0},{passive:true});
+  const $=id=>document.getElementById(id);
+  function decide(){
+    const e=+$('pe').value,c=+$('pc').value,L=+$('lt').value,d=+$('dk').value,f=+$('ef').value;
+    const gap=c-e, save=Math.abs(gap)*L/100, cost=d*f/100*Math.min(e,c)/100, net=save-cost, v=$('vd');
+    const fmt=x=>'$'+x.toFixed(2);
+    if(Math.abs(gap)<0.05||net<=0.005){v.className='verdict reveal d3 tie';v.innerHTML=(d>0&&Math.abs(gap)>=0.05?'Don\u2019t detour. Fill wherever you are.':'It doesn\u2019t matter today.')+'<small>'+(d>0?'The '+d+' km detour burns about '+fmt(cost)+' of gas vs '+fmt(save)+' saved.':'Prices are the same.')+'</small>'}
+    else{const w=gap>0?'Edmonton':'Calgary';v.className='verdict reveal d3'+(gap>0?'':' cal');v.innerHTML='\u26fd Fill up in '+w+': save '+fmt(net)+' on this fill.<small>'+Math.abs(gap).toFixed(1)+'\u00a2/L cheaper today'+(Math.abs(gap)>3.7?', more than our 3.7\u00a2 average gap':', vs our 3.7\u00a2 average gap')+(d>0?'. Detour costs '+fmt(cost)+'.':'.')+'</small>'}
+    v.parentElement.classList.contains('in')&&v.classList.add('show');
+  }
+  ['pe','pc','lt','dk','ef'].forEach(i=>$(i).addEventListener('input',decide));decide();
 </script>
 </body>
 </html>
