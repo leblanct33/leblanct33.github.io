@@ -158,9 +158,9 @@
   <div class="step reveal">Our recommendation</div>
   <h2 class="reveal d1">Fill up in Edmonton before the Calgary run</h2>
   <div class="rec">
-    <div class="reveal d1" style="color:var(--ink)"><div class="ic">⛽</div><h3>Fill in Edmonton</h3><p>Before Calgary runs. About 3.7¢/L cheaper.</p></div>
-    <div class="reveal d2" style="color:var(--ink)"><div class="ic">📱</div><h3>Check before you fill</h3><p>Daily gaps swing: 12¢ today vs 3.7¢ on average.</p></div>
-    <div class="reveal d3" style="color:var(--ink)"><div class="ic">☀️</div><h3>Budget for summer</h3><p>Plan on prices roughly 15¢ higher.</p></div>
+    <div class="reveal d1" style="color:var(--ink)"><h3>Fill in Edmonton</h3><p>Before Calgary runs. About 3.7¢/L cheaper.</p></div>
+    <div class="reveal d2" style="color:var(--ink)"><h3>Check before you fill</h3><p>Daily gaps swing: 12¢ today vs 3.7¢ on average.</p></div>
+    <div class="reveal d3" style="color:var(--ink)"><h3>Budget for summer</h3><p>Plan on prices roughly 15¢ higher.</p></div>
   </div>
 </section>
 
@@ -202,7 +202,7 @@
     const e=+$('pe').value,c=+$('pc').value,L=+$('lt').value,gap=c-e,save=Math.abs(gap)*L/100,v=$('vd');
     if(Math.abs(gap)<0.05){v.className='verdict reveal d3 tie';v.innerHTML='It doesn\u2019t matter today.<small>Prices are the same.</small>';return}
     const w=gap>0?'Edmonton':'Calgary';v.className='verdict reveal d3'+(gap>0?'':' cal');
-    v.innerHTML='\u26fd Fill up in '+w+': save $'+save.toFixed(2)+' on this fill.<small>'+Math.abs(gap).toFixed(1)+'\u00a2/L cheaper today, vs our 3.7\u00a2 average gap.</small>';
+    v.innerHTML='Fill up in '+w+': save $'+save.toFixed(2)+' on this fill.<small>'+Math.abs(gap).toFixed(1)+'\u00a2/L cheaper today, vs our 3.7\u00a2 average gap.</small>';
   }
   ['pe','pc','lt'].forEach(i=>$(i).addEventListener('input',decide));decide();
 </script>
